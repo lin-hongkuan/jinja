@@ -1,3 +1,4 @@
+import copy
 import shutil
 import tempfile
 from pathlib import Path
@@ -108,6 +109,13 @@ class TestExtendedAPI:
         assert env.select_template([t]) is t
         assert env.get_or_select_template([t]) is t
         assert env.get_or_select_template(t) is t
+
+    @pytest.mark.parametrize("copy_func", [copy.copy, copy.deepcopy])
+    def test_template_copy(self, env, copy_func):
+        for t in (Template("{{ value }}"), env.from_string("{{ value }}")):
+            copied = copy_func(t)
+            assert copied is t
+            assert copied.render(value=42) == "42"
 
     def test_get_template_undefined(self, env):
         """Passing Undefined to get/select_template raises an

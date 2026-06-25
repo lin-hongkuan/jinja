@@ -13,6 +13,8 @@ Unreleased
 -   Use modern packaging metadata with ``pyproject.toml`` instead of ``setup.cfg``.
     :pr:`1793`
 -   Use ``flit_core`` instead of ``setuptools`` as build backend.
+-   ``copy.copy`` and ``copy.deepcopy`` return the original immutable
+    ``Template`` object instead of raising an error. :issue:`758`
 
 
 Version 3.1.6
